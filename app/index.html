@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taxonomy Visualizer</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="panel brand-panel">
+        <p class="eyebrow">Feature Taxonomy</p>
+        <h1>Visualizer</h1>
+        <p class="muted">Upload any taxonomy YAML file and explore categories, features, and sub-features as an expandable graph.</p>
+      </div>
+
+      <div class="panel controls-panel">
+        <div class="field-group">
+          <label>Upload taxonomy</label>
+          <button id="upload-yaml" type="button">Open YAML file</button>
+        </div>
+
+        <div class="field-group">
+          <label for="search-input">Search</label>
+          <input id="search-input" type="search" placeholder="Search by name, code, tier, or description">
+        </div>
+
+        <div class="button-row">
+          <button id="expand-all" type="button">Expand all</button>
+          <button id="collapse-all" type="button">Collapse all</button>
+        </div>
+
+        <input id="file-input" type="file" accept=".yaml,.yml" hidden>
+        <p id="status-text" class="status-text">Open a YAML taxonomy file to begin.</p>
+      </div>
+
+      <div class="panel metrics-panel" id="metrics-panel"></div>
+
+      <div class="panel details-panel">
+        <div class="details-header">
+          <p class="eyebrow">Selection</p>
+          <span id="selection-type" class="pill pill-product">product</span>
+        </div>
+        <div id="details-content" class="details-content"></div>
+      </div>
+    </aside>
+
+    <main class="canvas-area">
+      <div class="canvas-toolbar">
+        <div>
+          <p class="eyebrow">Graph</p>
+          <h2 id="graph-title">Taxonomy graph</h2>
+        </div>
+        <p class="muted">Click a node to inspect it. Click again to expand or collapse its children. Drag to pan and use the mouse wheel to zoom.</p>
+      </div>
+
+      <div class="canvas-frame">
+        <svg id="graph-svg" aria-label="Taxonomy graph"></svg>
+        <div id="empty-state" class="empty-state">
+          <h3>Open a taxonomy file</h3>
+          <p>Upload a YAML file to render its hierarchy as an expandable graph.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
